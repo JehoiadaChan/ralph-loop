@@ -1,0 +1,121 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ralph-loop"
+version = "0.1.0"
+description = "Ralph Loop - 自动化任务执行循环系统"
+requires-python = ">=3.8"
+
+[project.scripts]
+ralph-loop = "runner:main"
+
+# ============================================================================
+# Setuptools 包发现配置
+# 使用 src 布局,自动发现 src 目录下的所有包
+# ============================================================================
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ============================================================================
+# 开发依赖 - 代码质量工具
+# 安装命令: pip install -e ".[dev]"
+# ============================================================================
+[project.optional-dependencies]
+dev = [
+    "black>=24.0",      # 代码格式化工具
+    "isort>=5.13",      # 导入排序工具
+    "pylint>=3.2",      # 代码静态检查工具
+]
+
+# ============================================================================
+# Black 代码格式化配置
+# Black 是一个严格的 Python 代码格式化工具,会自动调整代码风格以符合 PEP 8
+# ============================================================================
+[tool.black]
+# 每行最大字符数,Black 默认为 88(比 PEP 8 的 79 稍宽松)
+line-length = 88
+
+# 目标 Python 版本版本,确保生成的代码兼容指定版本
+target-version = ['py38']
+
+# 包含的文件模式,只处理 .py 和 .pyi 文件
+include = '\.pyi?$'
+
+# 排除的目录或文件正则表达式
+extend-exclude = '''
+/(
+  # 排除以下目录
+  \.git          # Git 版本控制目录
+  | \.venv       # Python 虚拟环境目录
+  | __pycache__  # Python 字节码缓存目录
+)/
+'''
+
+# ============================================================================
+# isort 导入排序配置
+# isort 用于自动排序和组织 Python 的 import 语句,使导入更规范
+# ============================================================================
+[tool.isort]
+# 使用 black 配置文件,确保 isort 的格式化结果与 black 兼容
+# 这是最重要的配置,避免两个工具冲突
+profile = "black"
+
+# 多行导入的输出模式,3 表示垂直悬挂缩进
+multi_line_output = 3
+
+# 每行最大字符数,必须与 black 保持一致
+line_length = 88
+
+# 定义项目的第一方模块(本地模块),isort 会将它们与第三方库分开分组
+# 这样导入顺序会是:标准库 -> 第三方库 -> 本地模块
+known_first_party = ["src"]
+
+# 遵循 .gitignore 规则,自动忽略 git 中排除的文件
+skip_gitignore = true
+
+# ============================================================================
+# Pylint 代码静态检查配置
+# Pylint 是一个 Python 代码分析工具,用于查找编程错误、代码异味等
+# ============================================================================
+
+# Master 配置 - src 布局支持
+[tool.pylint.master]
+# 添加 src 目录到 Python 路径,使 pylint 能正确解析导入
+init-hook = "import sys; sys.path.append('src')"
+
+# 消息控制 - 禁用某些警告类型
+[tool.pylint.messages_control]
+disable = [
+    "C0114",  # missing-module-docstring: 模块缺少文档字符串
+    "C0115",  # missing-class-docstring: 类缺少文档字符串
+    "C0116",  # missing-function-docstring: 函数缺少文档字符串
+    "R0903",  # too-few-public-methods: 类公共方法太少(数据类常见)
+    "W0511",  # fixme: 检测到 TODO/FIXME 注释
+]
+
+# 格式化相关配置
+[tool.pylint.format]
+# 最大行长度,与 black 保持一致
+max-line-length = 88
+
+# 代码设计复杂度限制 - 控制代码质量
+[tool.pylint.design]
+# 函数最多参数个数
+max-args = 5
+
+# 类最多属性个数
+max-attributes = 7
+
+# 函数最多局部变量个数
+max-locals = 15
+
+# 函数最多返回值个数
+max-returns = 6
+
+# 函数最多分支数(if/elif/else)
+max-branches = 12
+
+# 函数最多语句数
+max-statements = 50

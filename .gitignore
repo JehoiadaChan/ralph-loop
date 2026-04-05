@@ -1,0 +1,46 @@
+# Python 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+
+# Python 字节码缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Python 分发文件
+*.egg-info/
+dist/
+build/
+eggs/
+
+# IDE 配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# 测试覆盖率
+.coverage
+htmlcov/
+.pytest_cache/
+
+# 环境变量文件
+.env
+.venv
+
+# OS 文件
+.DS_Store
+Thumbs.db
+
+# Ralph Loop 运行时文件(保留示例,忽略状态文件)
+examples/state.json
+examples/progress.md
+*.state.json
+*.progress.md
